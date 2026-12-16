@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório de Docker: camadas, cache e multi-stage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pagina">
+  <header class="topo">
+    <span class="selo"><span class="ponto"></span>Projeto pessoal de estudo</span>
+    <h1>Laboratório de Docker</h1>
+    <p class="sub">Camadas, cache e compilação em múltiplas etapas, sem decorar comando. A lógica desta página é a mesma de <code>src/docker.js</code>, coberta por 11 testes automatizados. Os tamanhos são valores ilustrativos para estudo, não medições reais.</p>
+  </header>
+
+  <section class="cartao">
+    <span class="rotulo">Estime o tamanho da imagem final</span>
+    <div class="form-grade">
+      <label>Ambiente de execução
+        <select id="runtime">
+          <option value="node">Node.js 22 (Alpine)</option>
+          <option value="python">Python 3.12 (slim)</option>
+          <option value="dotnet">ASP.NET Core 8 (Alpine)</option>
+        </select>
+      </label>
+      <label>Dependências: <span class="valor" id="deps-valor">60 MB</span>
+        <input type="range" id="deps" min="0" max="300" step="5" value="60">
+      </label>
+      <label>Código da aplicação: <span class="valor" id="codigo-valor">5 MB</span>
+        <input type="range" id="codigo" min="0" max="100" step="1" value="5">
+      </label>
+      <label class="opcao"><input type="checkbox" id="multistage" checked> Compilação em múltiplas etapas (multi-stage)</label>
+    </div>
+    <div class="barras" id="barras"></div>
+    <p class="resumo" id="resumo" aria-live="polite"></p>
+  </section>
+
+  <section class="cartao">
+    <span class="rotulo">O que acontece com o cache quando algo muda</span>
+    <div class="form-grade">
+      <label>Camada alterada
+        <select id="alterado">
+          <option value="codigo">Código da aplicação</option>
+          <option value="dependencias">Dependências</option>
+          <option value="base">Imagem base</option>
+          <option value="configuracao">Configuração final</option>
+        </select>
+      </label>
+    </div>
+    <div class="log" id="plano" aria-live="polite"></div>
+    <p class="resumo">Por isso o manifesto de dependências é copiado antes do código: mudar uma linha da aplicação não obriga a instalar tudo de novo.</p>
+  </section>
+
+  <section class="cartao">
+    <span class="rotulo">Dockerfile gerado para o ambiente escolhido</span>
+    <pre class="codigo" id="dockerfile"></pre>
+    <div class="acoes"><button class="primario" id="copiar-dockerfile" type="button">Copiar Dockerfile</button></div>
+  </section>
+
+  <section class="cartao">
+    <span class="rotulo">docker-compose com verificação de saúde</span>
+    <div class="form-grade">
+      <label>Nome do serviço<input type="text" id="servico" value="api"></label>
+      <label>Porta<input type="number" id="porta" min="1" max="65535" value="3000"></label>
+      <label class="opcao"><input type="checkbox" id="banco" checked> Incluir PostgreSQL com espera por saúde</label>
+    </div>
+    <pre class="codigo" id="compose"></pre>
+    <div class="acoes"><button class="primario" id="copiar-compose" type="button">Copiar docker-compose</button></div>
+    <p class="resumo" id="compose-erro" aria-live="polite"></p>
+  </section>
+
+  <p class="rodape">Código e testes no <a href="https://github.com/LowM1nt/docker-layer-lab">repositório do GitHub</a>. Nenhuma credencial real aparece nos exemplos: segredos entram por variável de ambiente.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
