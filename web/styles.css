@@ -1,0 +1,206 @@
+/* Releasy — tokens copiados de LowM1nt/portal docs/ui/tokens.css.
+   Estrutura igual à do portal; a cor de destaque deste projeto é o
+   ciano (#0e7490 / #22d3ee), no lugar do roxo #9b4dff do portal. */
+:root {
+  --fonte: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fundo: #110b1b;
+  --halo: radial-gradient(900px 420px at 85% -5%, rgba(34, 211, 238, .22), transparent 70%),
+          radial-gradient(800px 380px at 0% 100%, rgba(14, 116, 144, .14), transparent 70%);
+  --superficie: rgba(14, 32, 40, .85);
+  --superficie-2: #14303c;
+  --campo: rgba(17, 11, 27, .6);
+  --borda: rgba(34, 211, 238, .20);
+  --borda-forte: rgba(34, 211, 238, .50);
+  --texto: #f5effb;
+  --texto-suave: #b3a6c9;
+  --marca: #0e7490;          /* destaque do projeto (ciano) */
+  --marca-hover: #155e75;
+  --marca-claro: #22d3ee;    /* texto de destaque sobre fundo escuro */
+  --marca-suave: rgba(34, 211, 238, .14);
+  --sobre-marca: #ffffff;
+  --ok: #34d399;    --ok-fundo: rgba(52, 211, 153, .13);
+  --aviso: #fbbf24; --aviso-fundo: rgba(251, 191, 36, .13);
+  --vidro: blur(6px);
+  --aura: 0 2px 8px rgba(34, 211, 238, .22);
+  --sombra: 0 10px 30px rgba(10, 4, 22, .5);
+  --raio-pilula: 999px;
+  --raio-campo: 12px;
+  --raio-cartao: 16px;
+  --e2: 8px; --e3: 12px; --e4: 16px; --e5: 20px; --e6: 24px; --e8: 32px;
+  --altura-controle: 40px;
+  --altura-selo: 24px;
+  --largura-conteudo: 1120px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font: 500 14px/1.5 var(--fonte);
+  color: var(--texto);
+  background: var(--fundo);
+  min-height: 100vh;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; background: var(--halo);
+  pointer-events: none; z-index: 0;
+}
+.pagina {
+  position: relative; z-index: 1;
+  max-width: var(--largura-conteudo);
+  margin: 0 auto; padding: var(--e8) var(--e5) var(--e6);
+  display: flex; flex-direction: column; gap: var(--e6);
+}
+.topo h1 { font: 800 30px/1.2 var(--fonte); letter-spacing: -.02em; margin: var(--e4) 0 var(--e3); }
+.sub { color: var(--texto-suave); max-width: 720px; margin: 0; }
+.selo {
+  display: inline-flex; align-items: center; gap: var(--e2);
+  height: var(--altura-selo); padding: 0 var(--e3);
+  border-radius: var(--raio-pilula); background: var(--ok-fundo);
+  color: var(--ok); font: 600 12px/1.4 var(--fonte);
+}
+.selo .ponto { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+.cartao {
+  background: var(--superficie); border: 1px solid var(--borda);
+  border-radius: var(--raio-cartao); padding: var(--e5);
+  backdrop-filter: var(--vidro); box-shadow: var(--sombra);
+}
+.rotulo { display: block; font: 600 13px/1.45 var(--fonte); margin-bottom: var(--e2); }
+.linha-busca { display: flex; gap: var(--e3); flex-wrap: wrap; }
+input {
+  flex: 1 1 260px; min-height: var(--altura-controle);
+  background: var(--campo); color: var(--texto);
+  border: 1px solid var(--borda); border-radius: var(--raio-campo);
+  padding: 0 var(--e4); font: 500 14px/1.5 var(--fonte);
+}
+input:focus { outline: 2px solid var(--borda-forte); outline-offset: 1px; }
+button.primario {
+  min-height: var(--altura-controle); padding: 0 var(--e5);
+  border: 0; border-radius: var(--raio-pilula); cursor: pointer;
+  background: var(--marca); color: var(--sobre-marca);
+  font: 700 14px/1 var(--fonte); box-shadow: var(--aura);
+}
+button.primario:hover { background: var(--marca-hover); }
+.atalhos { display: flex; gap: var(--e2); flex-wrap: wrap; margin-top: var(--e4); }
+.atalhos button {
+  min-height: 32px; padding: 0 var(--e3); cursor: pointer;
+  border-radius: var(--raio-pilula); border: 1px solid var(--borda);
+  background: var(--superficie-2); color: var(--texto-suave);
+  font: 600 12px/1.4 var(--fonte);
+}
+.atalhos button:hover { color: var(--marca-claro); border-color: var(--borda-forte); }
+.resultado { margin-top: var(--e5); display: flex; flex-direction: column; gap: var(--e3); }
+.resultado:empty { margin-top: 0; }
+.trecho { border: 1px solid var(--borda); border-radius: var(--raio-campo); padding: var(--e4); }
+.trecho-cabeca { display: flex; justify-content: space-between; gap: var(--e3); flex-wrap: wrap; }
+.trecho h3 { margin: 0; font: 700 14px/1.4 var(--fonte); color: var(--marca-claro); }
+.trecho p { margin: var(--e2) 0 0; color: var(--texto-suave); }
+.score {
+  display: inline-flex; align-items: center; gap: var(--e2);
+  height: var(--altura-selo); padding: 0 var(--e3);
+  border-radius: var(--raio-pilula); background: var(--marca-suave);
+  color: var(--marca-claro); font: 600 12px/1.4 var(--fonte); white-space: nowrap;
+}
+.barra { height: 6px; border-radius: var(--raio-pilula); background: var(--superficie-2); margin-top: var(--e3); overflow: hidden; }
+.barra > div { height: 100%; background: var(--marca-claro); border-radius: var(--raio-pilula); }
+.vazio { color: var(--aviso); background: var(--aviso-fundo); border-radius: var(--raio-campo); padding: var(--e4); }
+.grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--e4); }
+.passo h2 { font: 800 16px/1.3 var(--fonte); margin: var(--e3) 0 var(--e2); }
+.passo p { color: var(--texto-suave); margin: 0; }
+.numero {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--marca); color: var(--sobre-marca); font: 800 14px/1 var(--fonte);
+}
+.rodape { color: var(--texto-suave); font-size: 13px; }
+.rodape a { color: var(--marca-claro); }
+
+@media (max-width: 860px) {
+  .grade { grid-template-columns: 1fr; }
+  .pagina { padding: var(--e5) var(--e4); }
+  .topo h1 { font-size: 24px; }
+  button.primario, input { min-height: 44px; }
+  .atalhos button { min-height: 44px; }
+  .linha-busca { flex-direction: column; }
+  button.primario { width: 100%; }
+}
+
+/* --- simulador do balde --- */
+.balde-linha { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--e4); flex-wrap: wrap; }
+.fichas { display: flex; gap: 6px; flex-wrap: wrap; }
+.ficha { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--borda-forte); background: transparent; }
+.ficha.cheia { background: var(--marca-claro); border-color: var(--marca-claro); box-shadow: var(--aura); }
+.acoes { display: flex; gap: var(--e3); flex-wrap: wrap; margin-top: var(--e5); }
+button.secundario {
+  min-height: var(--altura-controle); padding: 0 var(--e5); cursor: pointer;
+  border-radius: var(--raio-pilula); border: 1px solid var(--borda);
+  background: var(--superficie-2); color: var(--texto);
+  font: 700 14px/1 var(--fonte);
+}
+button.secundario:hover { color: var(--marca-claro); border-color: var(--borda-forte); }
+.log { margin-top: var(--e5); display: flex; flex-direction: column; gap: var(--e2); }
+.log:empty { margin-top: 0; }
+.linha-log {
+  display: flex; align-items: center; gap: var(--e3);
+  border: 1px solid var(--borda); border-radius: var(--raio-campo);
+  padding: var(--e3) var(--e4); font: 600 13px/1.45 var(--fonte);
+  overflow-wrap: anywhere;
+}
+.linha-log .ponto { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; }
+.linha-log.ok { color: var(--ok); background: var(--ok-fundo); }
+.linha-log.ok .ponto { background: var(--ok); }
+.linha-log.bloqueada { color: #22d3ee; background: rgba(34, 211, 238, .13); }
+.linha-log.bloqueada .ponto { background: #22d3ee; }
+@media (max-width: 860px) {
+  .acoes button { flex: 1 1 100%; min-height: 44px; }
+  .ficha { width: 20px; height: 20px; }
+}
+
+/* --- simulador de triagem --- */
+.form-grade { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e4); }
+.form-grade .larga { grid-column: 1 / -1; }
+textarea, select {
+  width: 100%; min-height: var(--altura-controle);
+  background: var(--campo); color: var(--texto);
+  border: 1px solid var(--borda); border-radius: var(--raio-campo);
+  padding: var(--e3) var(--e4); font: 500 14px/1.5 var(--fonte); resize: vertical;
+}
+textarea:focus, select:focus { outline: 2px solid var(--borda-forte); outline-offset: 1px; }
+input { width: 100%; }
+.selo.alta { background: rgba(34, 211, 238, .15); color: #22d3ee; }
+.selo.alta .ponto { background: #22d3ee; }
+.selo.media { background: var(--aviso-fundo); color: var(--aviso); }
+.selo.media .ponto { background: var(--aviso); }
+.selo.baixa { background: var(--ok-fundo); color: var(--ok); }
+.selo.baixa .ponto { background: var(--ok); }
+.motivos { margin: var(--e3) 0 0; padding-left: 18px; color: var(--texto-suave); }
+.fluxo { display: flex; align-items: center; gap: var(--e2); flex-wrap: wrap; margin-top: var(--e4); }
+.fluxo .no {
+  padding: var(--e2) var(--e3); border-radius: var(--raio-pilula);
+  border: 1px solid var(--borda); background: var(--superficie-2);
+  font: 600 12px/1.4 var(--fonte); color: var(--texto-suave);
+}
+.fluxo .no.ativo { color: var(--marca-claro); border-color: var(--borda-forte); background: var(--marca-suave); }
+.fluxo .seta { color: var(--texto-suave); }
+@media (max-width: 860px) {
+  .form-grade { grid-template-columns: 1fr; }
+  textarea, select { min-height: 44px; }
+}
+
+
+/* --- laboratório de Docker --- */
+pre.codigo { background: var(--campo); border: 1px solid var(--borda); border-radius: var(--raio-campo);
+  padding: var(--e4); overflow-x: auto; font: 500 13px/1.6 ui-monospace, Consolas, monospace;
+  color: var(--texto); margin: var(--e4) 0 0; white-space: pre; }
+label { display: flex; flex-direction: column; gap: var(--e2); font: 600 13px/1.45 var(--fonte); }
+label .valor { color: var(--marca-claro); }
+input[type="range"] { padding: 0; accent-color: var(--marca-claro); }
+.opcao { flex-direction: row; align-items: center; gap: var(--e3); min-height: 44px; cursor: pointer; }
+.opcao input { width: 20px; height: 20px; flex: 0 0 auto; accent-color: var(--marca-claro); }
+.barras { display: flex; flex-direction: column; gap: var(--e3); margin-top: var(--e4); }
+.barra-linha { display: grid; grid-template-columns: 190px 1fr 70px; align-items: center; gap: var(--e3);
+  font: 600 13px/1.45 var(--fonte); }
+.barra { height: 16px; border-radius: var(--raio-pilula); background: var(--campo); overflow: hidden; }
+.barra > div { height: 100%; background: var(--marca); border-radius: var(--raio-pilula); }
+.resumo { margin-top: var(--e4); color: var(--texto-suave); }
+.resumo strong { color: var(--marca-claro); }
+@media (max-width: 860px) { .barra-linha { grid-template-columns: 120px 1fr 58px; } }

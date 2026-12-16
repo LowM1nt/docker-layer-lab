@@ -1,0 +1,1 @@
+{"name":"docker-layer-lab","version":"1.0.0","private":true,"type":"module","description":"Laboratório interativo de Docker: camadas, cache, multi-stage e docker-compose com healthcheck.","scripts":{"test":"node --test tests/docker.test.js"}}
